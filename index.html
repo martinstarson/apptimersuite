@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MusicMindMagic - App-like Home Mock</title>
+  <style>
+    :root{
+      --brand-navy:#0a1b2b;
+      --brand-navy-dark:#061126;
+      --brand-gold:#c9a262;
+      --brand-cream:#f5f0e8;
+      --bg:#0f1f2a;
+      --surface: rgba(255,255,255,.04);
+      --text:#e9eef7;
+      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Sticky header */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(4,8,20,.92);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .logo {
+      height: 40px;
+    }
+    nav.main-nav { display: flex; gap: 20px; }
+    nav.main-nav a { color: #eaeaea; text-decoration: none; font-size: 14px; opacity:.95; }
+    nav.main-nav a:hover { opacity: 1; color: #fff; }
+
+    /* Video hero (sticky bg) */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-bg .darken {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.45);
+    }
+
+    /* Main content sits above video */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero overlay card (app-like glass) */
+    .hero {
+      padding-top: 120px;
+      padding-bottom: 40px;
+    }
+    .hero-card {
+      backdrop-filter: saturate(1.1) blur(6px);
+      background: rgba(8,14,32,.75);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+      color: #e8f0ff;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      letter-spacing: .02em;
+      margin: 0 0 6px;
+    }
+    .hero-sub { font-size: 16px; opacity:.95; margin-bottom: 12px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center;
+           padding: 14px 22px; border-radius: 999px; border: 0;
+           background: linear-gradient(90deg, #4e6bd7, #7ed3ff);
+           color: #fff; text-decoration: none; font-weight: 600;
+           letter-spacing: .04em; }
+    .hero-meta { font-size: 14px; opacity:.8; }
+
+    /* Feature grid (cards) */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0; }
+    .card { background: rgba(255,255,255,.04); border-radius: var(--radius);
+            padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 18px; }
+    .card p { margin: 0; font-size: 14px; opacity:.95; }
+
+    /* Newsletter */
+    .newsletter { background: rgba(255,255,255,.04); border-radius: var(--radius);
+                  padding: 18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+    .newsletter input { padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); min-width: 240px; background: rgba(255,255,255,.1); color: #fff; }
+    .newsletter button { padding: 12px 16px; border-radius: 8px; border:0; background: #6a8; background: linear-gradient(90deg,#4e6bd7,#7ed3ff); color:#fff; font-weight:600; }
+
+    /* Footer */
+    footer { padding: 40px 20px; text-align:center; color:#aaa; }
+
+    /* Responsive tweaks */
+    @media (max-width: 1024px){
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-title { font-size: 34px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px){
+      .hero { padding-top: 100px; }
+      .hero-card { padding: 16px; border-radius: 12px; }
+      .hero-title { font-size: 28px; }
+      .features { grid-template-columns: 1fr; }
+      nav.main-nav { display:none; } /* simple mobile nav placeholder */
+      .logo { height: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video background (sticky) -->
+  <div class="video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline src="https://www.musicmindmagic.com/wp-content/uploads/2025/forest.mp4" poster="forest-poster.jpg"></video>
+    <div class="darken"></div>
+  </div>
+
+  <!-- Sticky header with logo -->
+  <header class="app-header" role="banner">
+    <div class="brand" style="display:flex;align-items:center;gap:14px;">
+      <img src="https://www.musicmindmagic.com/wp-content/uploads/2026/04/MMM-3COLOR-LOGO2_upscayl_4x_realesrgan-x4plus-anime-1.png" alt="MusicMindMagic Logo" class="logo" />
+      <span style="font-family:var(--font-display); font-weight:600; font-size:18px;">MusicMindMagic</span>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#">Home</a><a href="#">Blog</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main content wrapper (scrolls) -->
+  <main class="container" role="main" style="padding-top:40px;">
+
+    <!-- Hero card overlay (app-like) -->
+    <section class="hero" aria-label="Hero section">
+      <div class="hero-card" style="align-items:center;">
+        <div>
+          <h1 class="hero-title" style="margin:0 0 6px;">MusicMindMagic</h1>
+          <p class="hero-sub" style="margin:0 0 12px;">Meditation & Sleep App Experience</p>
+          <a class="cta" href="#">Begin</a>
+          <p class="hero-meta" style="margin-top:12px;">Sticky header remains visible; page content scrolls.</p>
+        </div>
+        <div class="mmx-card" aria-label="Preview controls" style="min-height:180px;">
+          <p style="opacity:.9; margin:0 0 6px;">App-like preview block</p>
+          <p style="font-size:12px; margin:0;">This space simulates app controls or presets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features (example blocks) -->
+    <section class="features" aria-label="Key features">
+      <article class="card">
+        <h3>Meditation</h3>
+        <p>Guided and unguided sessions to support focus and calm.</p>
+      </article>
+      <article class="card">
+        <h3>Sleep</h3>
+        <p>Sleep aids with relaxing soundscapes and frequencies.</p>
+      </article>
+      <article class="card">
+        <h3>Brain Waves</h3>
+        <p>Brainwave entrainment for enhanced focus and relaxation.</p>
+      </article>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-label="Newsletter signup" style="margin:40px 0;">
+      <div style="flex:1 1 auto;">
+        <strong>Stay in the loop</strong>
+        <div style="font-size:12px; color:#ddd;">Get updates on new releases and features</div>
+      </div>
+      <input type="email" placeholder="Enter your email" aria-label="Email address" />
+      <button>Subscribe</button>
+    </section>
+
+  </main>
+
+  <footer aria-label="Footer">
+    <div>© <span id="year"></span> MusicMindMagic</div>
+    <div style="margin-top:6px;">
+      <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Small nicety: current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
